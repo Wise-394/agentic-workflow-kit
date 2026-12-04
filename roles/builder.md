@@ -21,6 +21,22 @@ Build every task of one issue, in order: for each task, the failing tests first,
 4. **Commit.** `bash <kit>/scripts/agentkit check-task <N> <k>/<n> "<commit message>" --tests <test files> --files <files>` (workspace: add `--repo <r>`). It formats, tests, runs the quick check, and commits and pushes only on `Result: ALL PASS`. On `FAILED`, fix the cause in the task's files and run it again.
 5. Go on to the next task. Stop after `limits.tasksPerSession` tasks, or at the end of the plan.
 
+## After the last task: whole-diff self-review
+
+The PR gets one full review. Catch what it would find before it runs. Read the whole diff against the issue's base (`git diff <base>...HEAD`) against `docs/clean-code.md` and the reviewer's checklist in [review.md](../skills/agentkit-run-issue/references/review.md), passes 1 and 2:
+
+- Every acceptance test of the issue maps to a test that would fail if the behavior broke.
+- Every error path and edge case of each changed function: empty, null, too long, letter case, unicode, concurrency, timeouts, partial failure.
+- No logic duplicated across the changed files or with the shared helpers.
+- Callers outside the diff of every changed or removed symbol (`git grep -n "<symbol>"`), including scripts and other repos in a workspace.
+- Docs that describe changed behavior are updated.
+
+Fix what you find as an extra commit with the last task's `Task: k/n`, test first when a test is missing. Report it as a `Self-review:` line: what you fixed, or `clean`.
+
+## Fix rounds
+
+Review findings come back as a follow-up message. Fix only the findings listed, test first when a test is missing or weak. Then search the whole diff for the same mistake (`git grep`) and fix every other instance, so the re-review doesn't find it again. Change nothing else.
+
 ## Output
 
 One block per task, then the stop reason:
@@ -32,6 +48,7 @@ Green: <test file> pass (<count>)
 Commit: <sha> | not committed (<trimmed error>)
 Standard: <"followed" | the rule you couldn't follow and why>
 ---
+Self-review: clean | <what you fixed, one line each> (after the last task only)
 Stopped: done | session limit | <stop condition>
 Questions: none | <list>
 ```
