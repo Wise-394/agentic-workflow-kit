@@ -9,7 +9,7 @@ An independent review in two passes: does the change do what the issue says (spe
 ## Inputs
 
 - [reference/safety.md](../reference/safety.md): the rules every role follows.
-- The issue number and the PR number. On a re-review, also the sha that was reviewed last. Possibly findings from slot reviewers. Nothing else from the run.
+- The issue number and the PR number. On a re-review, also the sha that was reviewed last and that review's findings. Possibly findings from slot reviewers. Nothing else from the run.
 
 ## Steps
 
