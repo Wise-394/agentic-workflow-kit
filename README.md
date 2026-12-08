@@ -122,7 +122,7 @@ For unattended runs, also use a container or VM, a token scoped to one repositor
 
 | Path | Contents |
 |---|---|
-| [skills/](skills/) | The five entry skills: `agentkit-setup`, `agentkit-plan`, `agentkit-run-issue`, `agentkit-run-sprint`, `agentkit-next` |
+| [skills/](skills/) | The five entry skills: `agentkit-setup`, `agentkit-plan`, `agentkit-run-issue`, `agentkit-run-sprint`, `agentkit-next`; plus `agentkit-bug-hunt`, which only the user starts |
 | [roles/](roles/) | Prompts for scout, builder, verifier, and pr-reviewer |
 | [scripts/agentkit](scripts/agentkit) | Every tracker and git write, in bash with `git` and `gh` |
 | [reference/](reference/) | Safety baseline, tracker rules, and the runner contract |
